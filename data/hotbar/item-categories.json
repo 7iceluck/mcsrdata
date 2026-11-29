@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Overworld",
+    "items": [
+      ["iron_axe", "Iron Axe", "/img/item/iron_axe.png"],
+      ["iron_pickaxe", "Iron Pickaxe", "/img/item/iron_pickaxe.png"],
+      ["iron_shovel", "Iron Shovel", "/img/item/iron_shovel.png"],
+      ["oak_boat", "Oak Boat", "/img/item/oak_boat.png"],
+      ["flint_and_steel", "Flint and Steel", "/img/item/flint_and_steel.png"],
+      ["bucket", "Bucket", "/img/item/bucket.png"],
+      ["shears", "Shears", "/img/item/shears.png"],
+      ["bricks", "Bricks", "/img/block/bricks.png"],
+      ["crafting_table", "Crafting Table", "/img/block/crafting_table_top.png"],
+      ["oak_door", "Oak Door", "/img/item/oak_door.png"],
+      ["apple", "Apple", "/img/item/apple.png"]
+    ]
+  },
+  {
+    "name": "Bastion",
+    "items": [
+      ["gold_block", "Gold Block", "/img/block/gold_block.png"],
+      ["gold_ingot", "Gold Ingot", "/img/item/gold_ingot.png"],
+      [
+        "gilded_blackstone",
+        "Gilded Blackstone",
+        "/img/block/gilded_blackstone.png"
+      ]
+    ]
+  },
+  {
+    "name": "Fortress",
+    "items": [
+      ["ender_pearl", "Ender Pearl", "/img/item/ender_pearl.png"],
+      ["gravel", "Gravel", "/img/block/gravel.png"],
+      ["nether_bricks", "Nether Bricks", "/img/block/nether_bricks.png"],
+      ["soul_sand", "Soul Sand", "/img/block/soul_sand.png"],
+      ["obsidian", "Obsidian", "/img/block/obsidian.png"],
+      ["fire_charge", "Fire Charge", "/img/item/fire_charge.png"]
+    ]
+  },
+  {
+    "name": "Blaze",
+    "items": [
+      ["iron_sword", "Iron Sword", "/img/item/iron_sword.png"],
+      ["diamond_sword", "Diamond Sword", "/img/item/diamond_sword.png"],
+      ["golden_pickaxe", "Golden Pickaxe", "/img/item/golden_pickaxe.png"],
+      ["blaze_bed", "Bed", "/img/Invicon_White_Bed.png"],
+      ["tnt_side", "TNT", "/img/block/tnt_side.png"],
+      [
+        "splash_fire_resistance",
+        "Splash Potion of Fire Resistance",
+        "/img/Invicon_Splash_Potion_of_Fire_Resistance.png"
+      ],
+      ["blaze_rod", "Blaze Rod", "/img/item/blaze_rod.png"]
+    ]
+  },
+  {
+    "name": "Blinding",
+    "items": [["ender_eye", "Eye of Ender", "/img/item/ender_eye.png"]]
+  },
+  {
+    "name": "Ender",
+    "items": [
+      ["ender_bed", "Bed", "/img/Invicon_White_Bed.png"],
+      [
+        "respawn_anchor",
+        "Respawn Anchor",
+        "/img/block/respawn_anchor_side0.png"
+      ],
+      ["glowstone", "Glowstone", "/img/block/glowstone.png"],
+      ["crying_obsidian", "Crying Obsidian", "/img/block/crying_obsidian.png"],
+      ["bow", "Bow", "/img/item/bow.png"],
+      ["crossbow_standby", "Crossbow", "/img/item/crossbow_standby.png"]
+    ]
+  },
+  {
+    "name": "Other",
+    "items": [
+      ["dirt", "Dirt", "/img/block/dirt.png"],
+      ["sandstone", "Sandstone", "/img/block/sandstone.png"],
+      ["oak_planks", "Oak Planks", "/img/block/oak_planks.png"],
+      ["oak_leaves", "Oak Leaves", "/img/block/oak_leaves.png"],
+      ["carrot", "Carrot", "/img/item/carrot.png"],
+      ["golden_carrot", "Golden Carrot", "/img/item/golden_carrot.png"],
+      ["cooked_salmon", "Cooked Salmon", "/img/item/cooked_salmon.png"],
+      ["cooked_cod", "Cooked Cod", "/img/item/cooked_cod.png"],
+      ["cooked_beef", "Steak", "/img/item/cooked_beef.png"],
+      ["bread", "Bread", "/img/item/bread.png"],
+      ["blackstone", "Blackstone", "/img/block/blackstone.png"]
+    ]
+  }
+]

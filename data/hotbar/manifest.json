@@ -1,0 +1,14 @@
+[
+  {
+    "name": "test layout",
+    "file": "layout/test-layout.json"
+  },
+  {
+    "name": "123456",
+    "file": "layout/123456.json"
+  },
+  {
+    "name": "hackingnoises",
+    "file": "layout/hackingnoises.json"
+  }
+]
