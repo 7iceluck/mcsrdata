@@ -33,6 +33,64 @@ a {
   color: var(--gold-soft);
 }
 
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 max(16px, calc((100% - 1440px) / 2));
+  border-bottom: 1px solid var(--border);
+  background: rgba(27, 30, 25, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.site-brand {
+  color: var(--gold-soft);
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.site-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.site-language {
+  min-height: 32px;
+  padding: 4px 26px 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+}
+
+.site-github {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--text);
+}
+
+.site-github:hover {
+  background: var(--raised);
+  color: var(--gold-soft);
+}
+
+.site-github svg {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+}
+
 .page-shell {
   width: min(1440px, calc(100% - 32px));
   margin: auto;
@@ -280,6 +338,15 @@ code {
 }
 
 @media (max-width: 640px) {
+  .site-header {
+    min-height: 52px;
+    padding: 0 10px;
+  }
+
+  .site-header-tools {
+    gap: 8px;
+  }
+
   .page-shell {
     width: min(100% - 20px, 1440px);
     padding-top: 20px;

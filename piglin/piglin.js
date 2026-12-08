@@ -319,12 +319,17 @@ function svgElement(name, attributes = {}) {
 function createDistribution(item, result, simulationCount, presetId) {
   const heading = makeElement("div", "distribution-heading");
   const title = makeElement("p", "", `${item.name} · Simulated Frequency Distribution`);
-  const toggle = makeElement("div", "chart-toggle");
-  toggle.setAttribute("role", "group");
-  toggle.setAttribute("aria-label", "Distribution x-axis");
+  const controls = makeElement("div", "chart-controls");
+  const axisToggle = makeElement("div", "chart-toggle");
+  axisToggle.setAttribute("role", "group");
+  axisToggle.setAttribute("aria-label", "Distribution x-axis");
+  const frequencyToggle = makeElement("div", "chart-toggle");
+  frequencyToggle.setAttribute("role", "group");
+  frequencyToggle.setAttribute("aria-label", "Frequency display");
   const wrap = makeElement("div", "chart-wrap");
   const tooltip = makeElement("div", "chart-tooltip");
   let mode = "quantity";
+  let frequencyMode = "frequency";
 
   heading.append(title);
   [
@@ -337,20 +342,50 @@ function createDistribution(item, result, simulationCount, presetId) {
     button.setAttribute("aria-pressed", String(value === mode));
     button.addEventListener("click", () => {
       mode = value;
-      toggle.querySelectorAll("button").forEach((candidate) => {
+      axisToggle.querySelectorAll("button").forEach((candidate) => {
         candidate.setAttribute("aria-pressed", String(candidate === button));
       });
       drawChart();
     });
-    toggle.append(button);
+    axisToggle.append(button);
   });
-  heading.append(toggle);
+  [
+    ["frequency", "Frequency"],
+    ["at-least", "At Least"],
+  ].forEach(([value, label]) => {
+    const button = makeElement("button", "chart-toggle-button", label);
+    button.type = "button";
+    button.dataset.mode = value;
+    button.setAttribute("aria-pressed", String(value === frequencyMode));
+    button.addEventListener("click", () => {
+      frequencyMode = value;
+      frequencyToggle.querySelectorAll("button").forEach((candidate) => {
+        candidate.setAttribute("aria-pressed", String(candidate === button));
+      });
+      drawChart();
+    });
+    frequencyToggle.append(button);
+  });
+  controls.append(axisToggle, frequencyToggle);
+  heading.append(controls);
 
   function drawChart() {
     const distribution = mode === "quantity"
       ? result.quantityDistribution
       : result.timesDistribution;
     const axisLabel = mode === "quantity" ? "Quantity Received" : "Number of Times";
+    const values = frequencyMode === "at-least"
+      ? (() => {
+          let remaining = simulationCount;
+          return [
+            { x: 0, count: simulationCount },
+            ...distribution.map(([x, count]) => {
+              remaining -= count;
+              return { x: x + 1, count: remaining };
+            }),
+          ];
+        })()
+      : distribution.map(([x, count]) => ({ x, count }));
     const reference = presetId === dreamReference.id && item.id === dreamReference.itemId
       ? (mode === "quantity" ? dreamReference.quantity : dreamReference.times)
       : null;
@@ -362,25 +397,26 @@ function createDistribution(item, result, simulationCount, presetId) {
     const bottom = 46;
     const plotWidth = width - left - right;
     const plotHeight = height - top - bottom;
-    const values = distribution.map(([x, count]) => ({ x, count }));
     const stride = Math.max(1, Math.ceil(values.length / 700));
     const pointsToPlot = values.filter((_, index) => index % stride === 0);
     if (pointsToPlot[pointsToPlot.length - 1] !== values[values.length - 1]) {
       pointsToPlot.push(values[values.length - 1]);
     }
     const maxX = Math.max(values[values.length - 1].x, reference || 0);
-    const maxFrequency = values.reduce(
+    const maxFrequency = frequencyMode === "at-least" ? 1 : values.reduce(
       (max, value) => Math.max(max, value.count / simulationCount),
       0,
     );
-    const yMax = maxFrequency > 0 ? maxFrequency * 1.12 : 1;
+    const yMax = frequencyMode === "at-least"
+      ? 1
+      : maxFrequency > 0 ? maxFrequency * 1.12 : 1;
     const xFor = (x) => left + (maxX === 0 ? plotWidth / 2 : (x / maxX) * plotWidth);
     const yFor = (count) =>
       top + plotHeight - (count / simulationCount / yMax) * plotHeight;
     const svg = svgElement("svg", {
       viewBox: `0 0 ${width} ${height}`,
       role: "img",
-      "aria-label": `${item.name} frequency distribution by ${axisLabel.toLowerCase()}`,
+      "aria-label": `${item.name} ${frequencyMode === "at-least" ? "at least frequency" : "frequency distribution"} by ${axisLabel.toLowerCase()}`,
     });
 
     for (let tick = 0; tick <= 4; tick += 1) {
@@ -397,13 +433,24 @@ function createDistribution(item, result, simulationCount, presetId) {
       svg.lastChild.textContent = `${(frequency * 100).toLocaleString("en-US", { maximumFractionDigits: 2 })}%`;
     }
 
-    const points = pointsToPlot
-      .map((value) => `${xFor(value.x)},${yFor(value.count)}`)
-      .join(" ");
-    const areaPath = `M ${xFor(pointsToPlot[0].x)} ${top + plotHeight} L ${points.replaceAll(" ", " L ")} L ${xFor(pointsToPlot[pointsToPlot.length - 1].x)} ${top + plotHeight} Z`;
+    const firstPoint = pointsToPlot[0];
+    let linePath = `M ${xFor(firstPoint.x)} ${yFor(firstPoint.count)}`;
+    let areaPath = `M ${xFor(firstPoint.x)} ${top + plotHeight} L ${xFor(firstPoint.x)} ${yFor(firstPoint.count)}`;
+    for (let index = 1; index < pointsToPlot.length; index += 1) {
+      const previous = pointsToPlot[index - 1];
+      const value = pointsToPlot[index];
+      if (frequencyMode === "at-least") {
+        linePath += ` L ${xFor(value.x)} ${yFor(previous.count)} L ${xFor(value.x)} ${yFor(value.count)}`;
+        areaPath += ` L ${xFor(value.x)} ${yFor(previous.count)} L ${xFor(value.x)} ${yFor(value.count)}`;
+      } else {
+        linePath += ` L ${xFor(value.x)} ${yFor(value.count)}`;
+        areaPath += ` L ${xFor(value.x)} ${yFor(value.count)}`;
+      }
+    }
+    areaPath += ` L ${xFor(pointsToPlot[pointsToPlot.length - 1].x)} ${top + plotHeight} Z`;
     svg.append(
       svgElement("path", { d: areaPath, class: "chart-area" }),
-      svgElement("polyline", { points, class: "chart-line" }),
+      svgElement("path", { d: linePath, class: "chart-line" }),
     );
 
     if (reference !== null) {
@@ -459,7 +506,7 @@ function createDistribution(item, result, simulationCount, presetId) {
       "text-anchor": "middle", class: "chart-axis",
       transform: `rotate(-90 14 ${top + plotHeight / 2})`,
     });
-    yAxisTitle.textContent = "Frequency";
+    yAxisTitle.textContent = frequencyMode === "at-least" ? "At Least Frequency" : "Frequency";
     svg.append(yAxisTitle);
 
     svg.addEventListener("pointermove", (event) => {
@@ -467,18 +514,36 @@ function createDistribution(item, result, simulationCount, presetId) {
       const pointerX = ((event.clientX - bounds.left) / bounds.width) * width;
       const relative = Math.max(0, Math.min(1, (pointerX - left) / plotWidth));
       const targetX = relative * maxX;
-      let low = 0;
-      let high = values.length - 1;
-      while (low < high) {
-        const middle = (low + high) >>> 1;
-        if (values[middle].x < targetX) low = middle + 1;
-        else high = middle;
+      let value;
+      let tooltipLabel;
+      let x;
+      if (frequencyMode === "at-least") {
+        const threshold = Math.floor(targetX);
+        let low = 0;
+        let high = values.length;
+        while (low < high) {
+          const middle = (low + high) >>> 1;
+          if (values[middle].x <= threshold) low = middle + 1;
+          else high = middle;
+        }
+        value = values[Math.max(0, low - 1)];
+        tooltipLabel = `At least ${axisLabel.toLowerCase()}: ${formatNumber(threshold, 0)}`;
+        x = xFor(threshold);
+      } else {
+        let low = 0;
+        let high = values.length - 1;
+        while (low < high) {
+          const middle = (low + high) >>> 1;
+          if (values[middle].x < targetX) low = middle + 1;
+          else high = middle;
+        }
+        const index = low > 0 && targetX - values[low - 1].x <= values[low].x - targetX
+          ? low - 1
+          : low;
+        value = values[index];
+        tooltipLabel = `${axisLabel}: ${formatNumber(value.x, 0)}`;
+        x = xFor(value.x);
       }
-      const index = low > 0 && targetX - values[low - 1].x <= values[low].x - targetX
-        ? low - 1
-        : low;
-      const value = values[index];
-      const x = xFor(value.x);
       guide.setAttribute("x1", String(x));
       guide.setAttribute("x2", String(x));
       guide.setAttribute("visibility", "visible");
@@ -486,8 +551,10 @@ function createDistribution(item, result, simulationCount, presetId) {
       point.setAttribute("cy", String(yFor(value.count)));
       point.setAttribute("visibility", "visible");
       tooltip.replaceChildren(
-        makeElement("strong", "", `${axisLabel}: ${formatNumber(value.x, 0)}`),
-        makeElement("span", "", `Occurrences: ${formatNumber(value.count, 0)}`),
+        makeElement("strong", "", tooltipLabel),
+        makeElement("span", "", frequencyMode === "at-least"
+          ? `Runs meeting threshold: ${formatNumber(value.count, 0)}`
+          : `Occurrences: ${formatNumber(value.count, 0)}`),
         document.createElement("br"),
         makeElement("span", "", `Frequency: ${formatPercent(value.count / simulationCount)}`),
       );
@@ -572,7 +639,7 @@ function renderResults(results, simulations, ingots, presetId) {
   } else {
     elements.resultsOther.hidden = true;
   }
-  elements.resultsSummary.textContent = `Simulated ${formatNumber(simulations, 0)} runs of ${formatNumber(ingots, 0)} trades each. Select a chart's Quantity or Times option to view its frequency distribution.`;
+  elements.resultsSummary.textContent = `Simulated ${formatNumber(simulations, 0)} runs of ${formatNumber(ingots, 0)} trades each. Select Quantity or Times, then choose Frequency or At Least to change each chart.`;
   elements.results.hidden = false;
 }
 

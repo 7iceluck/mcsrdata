@@ -265,6 +265,15 @@
   color: var(--gold-soft);
   font-size: 0.72rem;
 }
+.hotbar-table thead th:nth-child(11),
+.hotbar-table thead th:nth-child(12) {
+  background: #171a16;
+}
+/* .hotbar-table thead th:nth-child(11),
+#key-row td:nth-child(11),
+.layout-row td:nth-child(11) {
+  border-left: 10px solid var(--surface);
+} */
 .hotbar-table .row-label {
   width: 96px;
   max-width: 96px;
@@ -282,6 +291,10 @@
   transition:
     border-color 120ms ease,
     background 120ms ease;
+}
+.hotbar-table tbody td:nth-child(11),
+.hotbar-table tbody td:nth-child(12) {
+  background: #1b1e19;
 }
 .hotbar-table tbody td.drop-cell {
   position: relative;
@@ -346,6 +359,10 @@ body.drag-active .slot-secondary,
 #key-row td {
   height: 48px;
   background: var(--raised);
+}
+#key-row td:nth-child(11),
+#key-row td:nth-child(12) {
+  background: #1b1e19;
 }
 #key-row .key-input {
   width: 48px;
