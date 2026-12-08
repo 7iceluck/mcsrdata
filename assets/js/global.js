@@ -41,7 +41,7 @@
 
   const github = document.createElement("a");
   github.className = "site-github";
-  github.href = "#";
+  github.href = "https://github.com/7iceluck/mcsrdata";
   github.setAttribute("aria-label", "GitHub");
   github.title = "GitHub";
 
