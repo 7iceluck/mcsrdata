@@ -42,6 +42,7 @@ const goalDefinitions = [
 ];
 
 const specialNames = {
+  book: "Enchanted Book",
   piglin_banner_pattern: "Piglin Banner Pattern",
   music_disc_pigstep: "Pigstep Music Disc",
   spectral_arrow: "Spectral Arrow",
@@ -649,7 +650,7 @@ function renderGoalCards(results, thresholds, simulations) {
     const icon = makeElement("img", "goal-icon");
     icon.alt = "";
     if (goal.iconId === "bed") {
-      icon.src = "../img/Invicon_White_Bed.png";
+      icon.src = "/assets/img/Invicon_White_Bed.png";
     } else {
       window.setMinecraftItemIcon(icon, goal.iconId);
     }
@@ -918,8 +919,8 @@ document.querySelectorAll("[data-simulation-mode]").forEach((button) => {
 
 async function loadLootData() {
   const [chestResponse, barterResponse] = await Promise.all([
-    fetch("../data/bastion/bastion_other.json"),
-    fetch("../data/piglin/piglin_bartering.json"),
+    fetch("../../data/bastion/bastion_other.json"),
+    fetch("../../data/piglin/piglin_bartering.json"),
   ]);
   if (!chestResponse.ok) {
     throw new Error(`Bastion chest data request failed (HTTP ${chestResponse.status}).`);

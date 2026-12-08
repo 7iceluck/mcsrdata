@@ -79,6 +79,7 @@ function itemId(entry) {
 
 function humanize(id) {
   const specialNames = {
+    book: "Enchanted Book",
     music_disc_pigstep: "Pigstep Music Disc",
     piglin_banner_pattern: "Piglin Banner Pattern",
   };
@@ -376,7 +377,7 @@ function makeItemCell(item) {
   image.loading = "lazy";
   window.setMinecraftItemIcon(image, item.id);
   const label = document.createElement("span");
-  const displayName = item.enchantment ? `${item.name} (Enchanted)` : item.name;
+  const displayName = item.name;
   const itemName = makeElement("span", item.enchantment ? "item-name enchanted" : "item-name", displayName);
   if (item.enchantment) {
     itemName.title = item.enchantment;
@@ -405,6 +406,7 @@ function renderRows(table) {
     .filter(
       (item) =>
         item.name.toLocaleLowerCase().includes(query) ||
+        window.MCSRDataI18n.translate(item.name).toLocaleLowerCase().includes(query) ||
         item.id.toLocaleLowerCase().includes(query),
     )
     .sort((left, right) => {
@@ -625,7 +627,7 @@ async function loadLootTables() {
 
   await Promise.all(
     lootTables.map(async (table) => {
-      const response = await fetch(`../data/bastion/${table.file}`);
+      const response = await fetch(`../../data/bastion/${table.file}`);
       if (!response.ok)
         throw new Error(
           `${table.file} failed to load (HTTP ${response.status}).`,

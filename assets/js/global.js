@@ -5,11 +5,19 @@
   header.className = "site-header";
   header.setAttribute("aria-label", "Site navigation");
 
+  const brandGroup = document.createElement("div");
+  brandGroup.className = "site-brand-group";
+
+  const logoSlot = document.createElement("span");
+  logoSlot.className = "site-logo-slot";
+  logoSlot.setAttribute("aria-hidden", "true");
+
   const brand = document.createElement("a");
   brand.className = "site-brand";
   brand.href = homeUrl.href;
   brand.textContent = "MCSRDATA";
-  header.append(brand);
+  brandGroup.append(logoSlot, brand);
+  header.append(brandGroup);
 
   const tools = document.createElement("div");
   tools.className = "site-header-tools";
@@ -26,7 +34,10 @@
   const english = document.createElement("option");
   english.value = "en";
   english.textContent = "English";
-  language.append(english);
+  const simplifiedChinese = document.createElement("option");
+  simplifiedChinese.value = "zh-CN";
+  simplifiedChinese.textContent = "简体中文";
+  language.append(english, simplifiedChinese);
 
   const github = document.createElement("a");
   github.className = "site-github";

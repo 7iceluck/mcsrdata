@@ -47,6 +47,22 @@ a {
   backdrop-filter: blur(12px);
 }
 
+.site-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.site-logo-slot {
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  background: var(--raised);
+}
+
 .site-brand {
   color: var(--gold-soft);
   font-size: 1.05rem;

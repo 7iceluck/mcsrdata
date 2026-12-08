@@ -3,95 +3,16 @@
 
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url=../page/bastion/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171916">
-  <title>Bastion Loot Probabilities · Minecraft 1.16.1</title>
-  <link rel="stylesheet" href="../assets/css/global.css">
-  <link rel="stylesheet" href="bastion.css">
-  <script src="../assets/js/global.js" defer></script>
-  <script src="../assets/js/item-icons.js" defer></script>
-  <script src="bastion.js" defer></script>
+  <title>Page moved</title>
+  <script>
+    window.location.replace(new URL("../page/bastion/" + window.location.search + window.location.hash, window.location.href));
+  </script>
 </head>
 
 <body>
-  <main class="page-shell">
-    <header class="hero">
-      <p class="eyebrow">Minecraft Java Edition · Loot Tables</p>
-      <h1>Bastion Remnant <span>Loot Probabilities</span></h1>
-      <p class="intro">Minecraft Java Edition 1.16.1 chest loot, calculated from the original loot tables. Click a
-        column heading to sort ascending or descending.</p>
-    </header>
-
-    <div id="load-error" class="load-error" role="alert"></div>
-
-    <div class="toolbar">
-      <label class="search-wrap">
-        <span class="sr-only">Search items</span>
-        <input id="search" type="search" placeholder="Search item name or ID…" autocomplete="off">
-      </label>
-      <nav id="section-nav" class="section-nav" aria-label="Loot tables"></nav>
-    </div>
-
-    <aside class="method">
-      <strong>How to read the tables</strong>
-      <span>Each subtable represents one loot pool; its heading shows the pool and roll count. Weight is the exact
-        fraction of that pool's total weight. “Chance” is the probability of getting at least one item from the chest,
-        combining all pools. “Items / chest” is the expected quantity per chest. “Chests / item” is the average number
-        of chests searched until finding at least one (1 ÷ chance). Stack ranges show the set-count range for matching
-        entries in that pool. Empty entries are excluded from item rows but included in pool weight.</span>
-      <div class="sources">
-        <a href="https://minecraft.wiki/w/Loot_table" target="_blank" rel="noopener noreferrer">Minecraft Wiki · Loot
-          table</a>
-        <a href="https://minecraft.wiki/w/Bastion_Remnant#Loot" target="_blank" rel="noopener noreferrer">Minecraft Wiki
-          · Bastion Remnant loot(no 1.16.1)</a>
-      </div>
-    </aside>
-
-    <div id="loot-tables" aria-live="polite"></div>
-    <section class="quick-reference" aria-labelledby="quick-title">
-      <div class="quick-heading">
-        <div>
-          <p class="eyebrow">Field Notes</p>
-          <h2 id="quick-title">Generic Bastion · Quick Reference</h2>
-        </div>
-        <label class="chest-selector">
-          <span>Chests</span>
-          <input id="chest-count" type="number" min="1" step="1" value="3"
-            aria-label="Number of chests for the obsidian and gold quantity distributions">
-        </label>
-      </div>
-      <p class="quick-intro">Exact probabilities derived from the Generic loot table, including weighted rolls and
-        randomized stack sizes.</p>
-      <div class="quick-grid">
-        <article class="quick-card">
-          <h3>Obsidian found</h3>
-          <p>Probability of finding each amount in the selected number of chests.</p>
-          <div class="quick-table-wrap">
-            <table id="obsidian-stats" class="quick-table"></table>
-          </div>
-        </article>
-        <article class="quick-card">
-          <h3>Gold ingot equivalent</h3>
-          <p>Gold ingots plus gold blocks × 9; gold nuggets are ignored.</p>
-          <div class="quick-table-wrap">
-            <table id="gold-stats" class="quick-table"></table>
-          </div>
-        </article>
-        <article class="quick-card quick-card-wide">
-          <h3>Golden items found</h3>
-          <p>Chance of finding at least one qualifying item in 1–4 chests. This table is not affected by the selector.
-          </p>
-          <div class="quick-table-wrap">
-            <table id="golden-stats" class="quick-table"></table>
-          </div>
-          <p class="small-note">Golden armor includes boots, chestplate, helmet, and leggings. Piglin-attracting items
-            include gold ingots, gold blocks, golden armor, and gilded blackstone.</p>
-        </article>
-      </div>
-    </section>
-    <footer>Source: Minecraft Java Edition 1.16.1 loot table JSON files in <code>data/bastion</code>. Item icons use
-      textures from <code>img/item</code> and <code>img/block</code>.</footer>
-  </main>
+  <p>This page has moved. <a href="../page/bastion/">Continue to Bastion Loot Probabilities</a>.</p>
 </body>
 
 </html>

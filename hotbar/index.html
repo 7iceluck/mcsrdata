@@ -3,158 +3,16 @@
 
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url=../page/hotbar/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171916">
-  <title>Hotbar Layout Planner · Minecraft 1.16.1</title>
-  <link rel="stylesheet" href="../assets/css/global.css">
-  <link rel="stylesheet" href="hotbar.css">
-  <script src="../assets/js/global.js" defer></script>
-  <script src="hotbar.js" defer></script>
+  <title>Page moved</title>
+  <script>
+    window.location.replace(new URL("../page/hotbar/" + window.location.search + window.location.hash, window.location.href));
+  </script>
 </head>
 
 <body>
-  <main class="page-shell hotbar-page">
-    <header class="hero">
-      <p class="eyebrow">Minecraft Java Edition · Inventory Planning</p>
-      <h1>Hotbar <span>Layout Planner</span></h1>
-      <p class="intro">Compare inventory layouts by placing items into the slots you use in practice.</p>
-    </header>
-    <aside class="method">
-      <strong>How to use this tool</strong>
-      <span>Create or choose a layout, enter your key bindings, then drag items from the Item Palette into the slots
-        where you want them. Left-drag placed items to move them, or right-drag to copy them. Rename rows or mark them
-        by dimension to organize your setup, and export your layout to share or save it. This tool was inspired by the
-        <a href="https://docs.google.com/spreadsheets/d/1Efwtnfo6B0ZdNx8iLFy73GQZ8ez1HjefB2fg9lLzReQ/edit?usp=sharing"
-          target="_blank" rel="noopener noreferrer">MCSR Hotbar Sheet</a>, maintained by roobley.</span>
-    </aside>
-    <section class="hotbar-workspace" aria-label="Hotbar layout workspace">
-      <aside class="builtin-panel" aria-labelledby="builtin-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Examples</p>
-            <h2 id="builtin-title">Layouts</h2>
-          </div>
-        </div>
-        <div class="example-section">
-          <div class="example-heading">
-            <h3>My Layouts</h3>
-            <div class="example-actions">
-              <button id="upload-new-layout" class="icon-button" type="button" title="Upload as new layout"
-                aria-label="Upload as new layout">↑</button>
-              <input id="new-layout-file" type="file" accept=".json,application/json" hidden>
-              <button id="new-local-layout" class="icon-button" type="button" title="New layout"
-                aria-label="New layout">+</button>
-            </div>
-          </div>
-          <div id="local-list" class="builtin-list"></div>
-        </div>
-        <div class="example-section">
-          <div class="example-heading">
-            <h3>Built-in Layouts</h3>
-          </div>
-          <div id="builtin-list" class="builtin-list"></div>
-        </div>
-      </aside>
-      <div class="plan-panel" id="plan-panel">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Inventory Plan</p>
-            <h2>Slot Management Table</h2>
-          </div>
-          <div class="plan-actions">
-            <button id="copy-builtin" class="secondary-button" type="button" hidden>Copy to My Layout</button>
-            <button id="edit-row-mode" class="secondary-button" type="button" aria-pressed="false">Edit Row</button>
-            <button id="delete-table" class="danger-button" type="button">Delete Table</button>
-            <button id="export-layout" class="primary-button" type="button">Export</button>
-            <button id="upload-layout" class="secondary-button" type="button"
-              title="Replace the current layout">Upload</button>
-            <input id="upload-file" type="file" accept=".json,application/json" hidden>
-          </div>
-        </div>
-        <div class="layout-name-bar">
-          <label for="layout-name">Layout name</label>
-          <input id="layout-name" type="text" value="new layout" autocomplete="off">
-          <textarea id="layout-note" rows="2" placeholder="Note (optional)" aria-label="Layout note"></textarea>
-        </div>
-        <p class="section-intro">Enter key bindings in the second row, then drag items into each layout row. Right-drag
-          a placed item to copy it.</p>
-        <div class="hotbar-table-scroll">
-          <table id="hotbar-table" class="hotbar-table">
-            <thead>
-              <tr id="slot-row">
-                <th class="row-label" scope="row">slot</th>
-                <th scope="col">1</th>
-                <th scope="col">2</th>
-                <th scope="col">3</th>
-                <th scope="col">4</th>
-                <th scope="col">5</th>
-                <th scope="col">6</th>
-                <th scope="col">7</th>
-                <th scope="col">8</th>
-                <th scope="col">9</th>
-                <th scope="col">offhand</th>
-                <th scope="col">topleft</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr id="key-row">
-                <th class="row-label" scope="row">key</th>
-                <td><input class="key-input" maxlength="8" aria-label="Key for slot 1"></td>
-                <td><input class="key-input" maxlength="8" aria-label="Key for slot 2"></td>
-                <td><input class="key-input" maxlength="8" aria-label="Key for slot 3"></td>
-                <td><input class="key-input" maxlength="8" aria-label="Key for slot 4"></td>
-                <td><input class="key-input" maxlength="8" aria-label="Key for slot 5"></td>
-                <td><input class="key-input" maxlength="8" aria-label="Key for slot 6"></td>
-                <td><input class="key-input" maxlength="8" aria-label="Key for slot 7"></td>
-                <td><input class="key-input" maxlength="8" aria-label="Key for slot 8"></td>
-                <td><input class="key-input" maxlength="8" aria-label="Key for slot 9"></td>
-                <td><input class="key-input" maxlength="8" aria-label="Key for offhand"></td>
-                <td></td>
-              </tr>
-              <tr class="layout-row" data-layout-row="1">
-                <th class="row-label layout-number" scope="row">
-                  <div class="row-name-wrap">
-                    <textarea class="layout-name" rows="2" aria-label="Layout row name">1</textarea>
-                    <div class="row-color-buttons" aria-label="Layout row color">
-                      <button class="row-color-button green" data-color="green" type="button"
-                        aria-label="Set Overworld color" title="Overworld"></button>
-                      <button class="row-color-button red" data-color="red" type="button" aria-label="Set Nether color"
-                        title="Nether"></button>
-                      <button class="row-color-button purple" data-color="purple" type="button"
-                        aria-label="Set End color" title="End"></button>
-                    </div>
-                  </div>
-                </th>
-                <td class="drop-cell" tabindex="0"></td>
-                <td class="drop-cell" tabindex="0"></td>
-                <td class="drop-cell" tabindex="0"></td>
-                <td class="drop-cell" tabindex="0"></td>
-                <td class="drop-cell" tabindex="0"></td>
-                <td class="drop-cell" tabindex="0"></td>
-                <td class="drop-cell" tabindex="0"></td>
-                <td class="drop-cell" tabindex="0"></td>
-                <td class="drop-cell" tabindex="0"></td>
-                <td class="drop-cell" tabindex="0"></td>
-                <td class="drop-cell" tabindex="0"></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <aside class="item-panel" aria-labelledby="item-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Item Palette</p>
-            <h2 id="item-title">Available Items</h2>
-          </div>
-        </div>
-        <label class="item-search"><span class="sr-only">Search items</span><input id="item-search" type="search"
-            placeholder="Search items…" autocomplete="off"></label>
-        <div id="item-palette" class="item-palette" aria-label="Draggable Minecraft items"></div>
-      </aside>
-    </section>
-    <footer><a href="../index.html">Back to the data index</a></footer>
-  </main>
+  <p>This page has moved. <a href="../page/hotbar/">Continue to Hotbar Layout Planner</a>.</p>
 </body>
 
 </html>

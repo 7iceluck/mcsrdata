@@ -13,7 +13,7 @@ const priorityIds = [
 ];
 
 const itemNames = {
-  book: "Enchanted Book (Soul Speed)",
+  book: "Enchanted Book",
   iron_boots: "Iron Boots (Soul Speed)",
   potion: "Potion of Fire Resistance",
   splash_potion: "Splash Potion of Fire Resistance",
@@ -727,7 +727,7 @@ elements.ingotCount.addEventListener("input", () => {
 });
 
 async function loadLootData() {
-  const response = await fetch("../data/piglin/piglin_bartering.json");
+  const response = await fetch("../../data/piglin/piglin_bartering.json");
   if (!response.ok) {
     throw new Error(`The barter data request failed (HTTP ${response.status}).`);
   }

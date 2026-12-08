@@ -25,16 +25,18 @@ function normalizeItem(item) {
   if (typeof id !== "string" || !id) return null;
   const definition = itemDefinitions.get(id);
   if (definition) return definition;
-  if (typeof item === "string") return [id, id, `/img/item/${id}.png`];
+  if (typeof item === "string") return [id, id, `/assets/img/item/${id}.png`];
 
   const [, name, source, overridePath] = item;
   let imagePath = overridePath || source;
-  if (imagePath && !imagePath.startsWith("/")) {
-    imagePath = imagePath.startsWith("../img/")
-      ? imagePath.replace("../img/", "/img/")
-      : `/img/${imagePath}/${id}.png`;
+  if (imagePath && imagePath.startsWith("/img/")) {
+    imagePath = `/assets${imagePath}`;
+  } else if (imagePath && imagePath.startsWith("../img/")) {
+    imagePath = imagePath.replace("../img/", "/assets/img/");
+  } else if (imagePath && !imagePath.startsWith("/")) {
+    imagePath = `/assets/img/${imagePath}/${id}.png`;
   }
-  return [id, name || id, imagePath || `/img/item/${id}.png`];
+  return [id, name || id, imagePath || `/assets/img/item/${id}.png`];
 }
 
 function isExportedRow(row) {
@@ -60,13 +62,13 @@ function makeItemElement(item, isPalette) {
   element.setAttribute("aria-label", name);
   const image = document.createElement("img");
   image.alt = "";
-  image.src = imagePath.startsWith("/") ? `..${imagePath}` : imagePath;
+  image.src = imagePath;
   element.appendChild(image);
   return element;
 }
 
 async function loadItemCategories() {
-  const response = await fetch("../data/hotbar/item-categories.json");
+  const response = await fetch("../../data/hotbar/item-categories.json");
   if (!response.ok) throw new Error("Item categories could not be loaded.");
   itemCategories = await response.json();
   itemCategories.forEach((category) => {
@@ -105,7 +107,9 @@ itemCategoriesReady = loadItemCategories().catch((error) => {
 search.addEventListener("input", () => {
   const query = search.value.trim().toLowerCase();
   palette.querySelectorAll(".palette-item").forEach((element) => {
-    element.hidden = !element.dataset.itemName.toLowerCase().includes(query);
+    element.hidden =
+      !element.dataset.itemName.toLowerCase().includes(query) &&
+      !(element.getAttribute("aria-label") || "").toLowerCase().includes(query);
   });
   palette.querySelectorAll(".item-category").forEach((section) => {
     section.hidden = !section.querySelector(".palette-item:not([hidden])");
@@ -319,8 +323,13 @@ function bindDropCell(cell) {
 }
 
 function renumberRows() {
-  table.querySelectorAll(".layout-row").forEach((row, index) => {
+  const rows = [...table.querySelectorAll(".layout-row")];
+  rows.forEach((row, index) => {
     row.dataset.layoutRow = String(index + 1);
+  });
+  table.querySelectorAll('[data-row-action="copy-next"]').forEach((button) => {
+    const row = button.closest("tr");
+    button.disabled = row.id === "key-row" || row === rows[rows.length - 1];
   });
 }
 
@@ -332,6 +341,7 @@ function addRowActionButtons(row) {
   buttons.setAttribute("aria-label", "Edit row actions");
   [
     ["insert", "↓", "Insert row below"],
+    ["copy-next", "⧉", "Copy items to next row"],
     ["clear", "×", "Clear row"],
     ["delete", "🗑", "Delete row"],
   ].forEach(([action, symbol, label]) => {
@@ -355,6 +365,28 @@ function handleRowAction(button) {
     const inserted = addLayoutRow();
     row.after(inserted);
     renumberRows();
+  } else if (action === "copy-next" && row.id !== "key-row") {
+    const nextRow = row.nextElementSibling;
+    if (!nextRow?.classList.contains("layout-row")) return;
+    const sourceCells = [...row.querySelectorAll(".drop-cell")];
+    const targetCells = [...nextRow.querySelectorAll(".drop-cell")];
+    sourceCells.forEach((sourceCell, index) => {
+      [".slot-main", ".slot-secondary"].forEach((selector) => {
+        const sourceItem = sourceCell.querySelector(`${selector} > .drop-item`);
+        const targetZone = targetCells[index].querySelector(selector);
+        targetZone.replaceChildren();
+        if (sourceItem) {
+          const item = makeItemElement([
+            sourceItem.dataset.itemId,
+            sourceItem.dataset.itemName,
+            sourceItem.dataset.itemImagePath,
+          ], false);
+          targetZone.appendChild(item);
+          bindPlacedItem(item);
+        }
+        syncSecondaryVisibility(targetZone);
+      });
+    });
   } else if (action === "clear") {
     if (row.id === "key-row") {
       row.querySelectorAll(".key-input").forEach((input) => { input.value = ""; });
@@ -487,6 +519,7 @@ document.querySelectorAll(".drop-cell").forEach(bindDropCell);
 document.querySelectorAll(".layout-name").forEach(bindLayoutName);
 document.querySelectorAll(".row-color-button").forEach(bindRowColorButton);
 table.querySelectorAll("tbody tr").forEach(addRowActionButtons);
+renumberRows();
 
 editRowButton.addEventListener("click", () => {
   if (readOnlyLayout) return;
@@ -720,7 +753,7 @@ async function loadBuiltins() {
   const list = document.getElementById("builtin-list");
   try {
     await itemCategoriesReady;
-    const manifestResponse = await fetch("../data/hotbar/manifest.json");
+    const manifestResponse = await fetch("../../data/hotbar/manifest.json");
     if (!manifestResponse.ok) throw new Error("Built-in layout manifest not found.");
     const playerLayouts = await manifestResponse.json();
     const templates = [
@@ -747,7 +780,7 @@ async function loadBuiltins() {
       button.textContent = entry.name;
       button.addEventListener("click", async () => {
         const filePath = entry.file.split("/").map(encodeURIComponent).join("/");
-        const response = await fetch(`../data/hotbar/${filePath}`);
+        const response = await fetch(`../../data/hotbar/${filePath}`);
         if (!response.ok) throw new Error(`Could not load ${entry.name}.`);
         const config = await response.json();
         resetDeleteTableButton();
@@ -788,7 +821,7 @@ function blankConfig(name = "new layout") {
 let basicTemplatePromise = null;
 function getBasicTemplate() {
   if (!basicTemplatePromise) {
-    basicTemplatePromise = fetch("../data/hotbar/basic-template.json")
+    basicTemplatePromise = fetch("../../data/hotbar/basic-template.json")
       .then((response) => {
         if (!response.ok) throw new Error("Basic template not found.");
         return response.json();

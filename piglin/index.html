@@ -3,141 +3,16 @@
 
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url=../page/piglin/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171916">
-  <title>Piglin Bartering · Minecraft 1.16.1</title>
-  <link rel="stylesheet" href="../assets/css/global.css">
-  <link rel="stylesheet" href="piglin.css">
-  <script src="../assets/js/global.js" defer></script>
-  <script src="../assets/js/item-icons.js" defer></script>
-  <script src="piglin.js" defer></script>
+  <title>Page moved</title>
+  <script>
+    window.location.replace(new URL("../page/piglin/" + window.location.search + window.location.hash, window.location.href));
+  </script>
 </head>
 
 <body>
-  <main class="page-shell">
-    <header class="hero">
-      <p class="eyebrow">Minecraft Java Edition · Bartering Data</p>
-      <h1>Piglin Bartering <span>Probabilities &amp; Simulation</span></h1>
-      <p class="intro">Minecraft Java Edition 1.16.1 piglin barter loot. Explore per-trade probabilities and item
-        quantities, or simulate repeated trades.</p>
-    </header>
-
-    <div id="load-error" class="load-error" role="alert" hidden></div>
-
-    <section class="panel" aria-labelledby="probability-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Bartering Loot</p>
-          <h2 id="probability-title">Barter Item Probabilities &amp; Quantities</h2>
-        </div>
-        <span id="pool-weight" class="section-note">Loading barter data…</span>
-      </div>
-      <p class="section-intro">Chance is the probability of receiving an item per gold ingot; quantity is the amount
-        received in one trade.</p>
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th scope="col">Item</th>
-              <th scope="col">Base Chance</th>
-              <th scope="col">Quantity / Trade</th>
-            </tr>
-          </thead>
-          <tbody id="probability-rows"></tbody>
-        </table>
-      </div>
-      <details class="other-items" id="probability-other" hidden>
-        <summary>Other Items <span class="other-count"></span></summary>
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th scope="col">Item</th>
-                <th scope="col">Base Chance</th>
-                <th scope="col">Quantity / Trade</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </details>
-    </section>
-
-    <section class="panel simulator" aria-labelledby="simulator-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Monte Carlo</p>
-          <h2 id="simulator-title">Monte Carlo Simulation</h2>
-        </div>
-        <span class="section-note">Each trade independently rolls one loot outcome</span>
-      </div>
-      <form id="simulation-form" class="simulation-form" novalidate>
-        <label>
-          <span>Simulation Runs</span>
-          <input id="simulation-count" name="simulation-count" type="number" min="1" step="1" value="100000"
-            inputmode="numeric">
-        </label>
-        <label>
-          <span>Gold Ingots per Run</span>
-          <input id="ingot-count" name="ingot-count" type="number" min="1" step="1" placeholder="Enter amount"
-            inputmode="numeric" required>
-        </label>
-        <button id="start-button" class="primary-button" type="submit">Run Simulation</button>
-        <button id="cancel-button" class="secondary-button" type="button" hidden>Cancel</button>
-      </form>
-      <div class="preset-section">
-        <h3>Gold Ingot Presets</h3>
-        <div id="preset-list" class="preset-list" aria-label="Gold ingot presets"></div>
-      </div>
-      <p class="input-hint">Each run simulates the selected number of trades. Large simulations may take longer.</p>
-      <div id="simulation-status" class="simulation-status" role="status" aria-live="polite"></div>
-      <div id="simulation-results" class="results" hidden>
-        <h3>Simulation Results</h3>
-        <p id="results-summary" class="section-intro"></p>
-        <div class="table-scroll">
-          <table class="data-table result-table">
-            <thead>
-              <tr>
-                <th scope="col">Item</th>
-                <th scope="col">Base Chance</th>
-                <th scope="col">Average Obtained</th>
-                <th scope="col">Average Groups</th>
-                <th scope="col">Average Times</th>
-                <th scope="col">Median Obtained</th>
-                <th scope="col">Median Groups</th>
-                <th scope="col">Median Times</th>
-              </tr>
-            </thead>
-            <tbody id="result-rows"></tbody>
-          </table>
-        </div>
-        <details class="other-items" id="results-other" hidden>
-          <summary>Other Items <span class="other-count"></span></summary>
-          <div class="table-scroll">
-            <table class="data-table result-table">
-              <thead>
-                <tr>
-                  <th scope="col">Item</th>
-                  <th scope="col">Base Chance</th>
-                  <th scope="col">Average Obtained</th>
-                  <th scope="col">Average Groups</th>
-                  <th scope="col">Average Times</th>
-                  <th scope="col">Median Obtained</th>
-                  <th scope="col">Median Groups</th>
-                  <th scope="col">Median Times</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <footer>Source: Minecraft Java Edition 1.16.1 piglin bartering loot table
-      <code>data/piglin/piglin_bartering.json</code>.
-    </footer>
-  </main>
+  <p>This page has moved. <a href="../page/piglin/">Continue to Piglin Bartering</a>.</p>
 </body>
 
 </html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171916">
+  <title>Bastion Route Simulator · Minecraft 1.16.1</title>
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <link rel="stylesheet" href="route.css">
+  <script src="../../assets/js/global.js" defer></script>
+  <script src="../../assets/js/i18n.js" defer></script>
+  <script src="../../assets/js/item-icons.js" defer></script>
+  <script src="route.js" defer></script>
+</head>
+
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">Minecraft Java Edition · Monte Carlo</p>
+      <h1>Bastion Route <span>Loot Simulator</span></h1>
+      <p class="intro">Simulate trading route gold and opening generic bastion chests, then see the final inventory and
+        the chance of meeting each target.</p>
+    </header>
+
+    <div id="load-error" class="load-error" role="alert" hidden></div>
+
+    <div class="route-dashboard">
+      <section class="panel simulator" aria-labelledby="simulator-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Route Setup</p>
+            <h2 id="simulator-title">Simulation Parameters</h2>
+          </div>
+          <!-- rsg/rank -->
+          <div class="chart-toggle mode-toggle" role="group" aria-label="Simulation mode" style="display: none;">
+            <button class="chart-toggle-button" type="button" data-simulation-mode="rsg"
+              aria-pressed="true">RSG</button>
+            <button class="chart-toggle-button" type="button" data-simulation-mode="rank"
+              aria-pressed="false">rank</button>
+          </div>
+        </div>
+        <form id="simulation-form" class="route-form" novalidate>
+          <div class="parameter-grid">
+            <div class="basic-parameters">
+              <div class="form-grid">
+                <label>
+                  <span>Simulation Runs</span>
+                  <input id="simulation-count" type="number" min="1" step="1" value="100000" inputmode="numeric">
+                </label>
+                <label>
+                  <span>Route Gold</span>
+                  <span class="input-combo">
+                    <input id="gold-count" type="number" min="0" step="1" placeholder="0" inputmode="numeric">
+                    <select id="gold-unit" aria-label="Route gold unit">
+                      <option value="ingots">Gold ingots</option>
+                      <option value="blocks">Gold blocks</option>
+                    </select>
+                  </span>
+                </label>
+                <label>
+                  <span>Chests Opened</span>
+                  <input id="chest-count" type="number" min="0" step="1" placeholder="0" inputmode="numeric">
+                </label>
+                <label class="checkbox-label">
+                  <input id="use-chest-gold" type="checkbox" checked>
+                  <span>Use chest gold for bartering</span>
+                </label>
+              </div>
+              <p class="input-hint">Gold blocks are worth 9 ingots. Use a local web server to load loot tables.</p>
+              <div class="form-actions">
+                <button id="start-button" class="primary-button" type="submit" disabled>Run Simulation</button>
+                <button id="cancel-button" class="secondary-button" type="button" hidden>Cancel</button>
+              </div>
+            </div>
+
+            <section class="preset-section" aria-labelledby="preset-title">
+              <h3 id="preset-title">Route Presets</h3>
+              <label class="preset-category">
+                <span>Bastion Type</span>
+                <select id="preset-category">
+                  <option value="bridge">Bridge</option>
+                  <option value="treasure">Treasure</option>
+                  <option value="housing">Housing</option>
+                  <option value="stable">Stable</option>
+                </select>
+              </label>
+              <div id="preset-list" class="preset-list" aria-label="Routes for selected bastion"></div>
+            </section>
+
+            <fieldset class="targets">
+              <legend>Inventory targets</legend>
+              <div class="target-input-grid">
+                <label>
+                  <span>Obsidian</span>
+                  <input id="target-obsidian" type="number" min="0" step="1" value="20" inputmode="numeric">
+                </label>
+                <label>
+                  <span>Ender pearls</span>
+                  <input id="target-ender-pearl" type="number" min="0" step="1" value="20" inputmode="numeric">
+                </label>
+                <label>
+                  <span>Fire resistance potions</span>
+                  <input id="target-potions" type="number" min="0" step="1" value="3" inputmode="numeric">
+                </label>
+                <label>
+                  <span>Explosives</span>
+                  <input id="target-explosives" type="number" min="0" step="1" value="5" inputmode="numeric">
+                </label>
+              </div>
+            </fieldset>
+          </div>
+          <p class="input-hint explosive-hint">One explosive is counted per 12 string, or per 6 crying obsidian plus 16
+            glowstone dust.</p>
+        </form>
+        <div id="simulation-status" class="simulation-status" role="status" aria-live="polite"></div>
+      </section>
+
+    </div>
+
+    <section id="goal-results" class="panel goal-results" aria-labelledby="goal-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Target Chances</p>
+          <h2 id="goal-title">Chance of exceeding each target</h2>
+        </div>
+      </div>
+      <p id="results-summary" class="section-intro">Run a simulation to calculate these probabilities.</p>
+      <div id="goal-cards" class="goal-list" role="group" aria-label="Inventory target chances"></div>
+      <div id="goal-chart" class="goal-chart" hidden></div>
+    </section>
+
+    <details id="inventory-results" class="panel inventory-results" hidden>
+      <summary>
+        <span>
+          <span class="eyebrow">Final Inventory</span>
+          <span class="inventory-title">All items obtained · averages and distributions</span>
+        </span>
+        <span class="section-note">Click an item row to view its distribution</span>
+      </summary>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Average quantity</th>
+              <th scope="col">Median quantity</th>
+              <th scope="col">Average times obtained</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-rows"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <footer>Barter loot: <code>data/piglin/piglin_bartering.json</code>. Chest loot:
+      <code>data/bastion/bastion_other.json</code> (generic bastion chests).
+    </footer>
+  </main>
+</body>
+
+</html>

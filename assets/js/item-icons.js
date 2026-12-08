@@ -1,10 +1,10 @@
 function setMinecraftItemIcon(image, itemId) {
   const sources = [
-    `../img/item/${itemId}.png`,
-    `../img/block/${itemId}.png`,
-    `../img/item/${itemId}_standby.png`,
-    `../img/block/${itemId}_side.png`,
-    `../img/block/${itemId}_top.png`,
+    `/assets/img/item/${itemId}.png`,
+    `/assets/img/block/${itemId}.png`,
+    `/assets/img/item/${itemId}_standby.png`,
+    `/assets/img/block/${itemId}_side.png`,
+    `/assets/img/block/${itemId}_top.png`,
   ];
   let sourceIndex = 0;
 
